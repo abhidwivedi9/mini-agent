@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-agent-deployment
+  labels:
+    app: mini-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-agent
+  template:
+    metadata:
+      labels:
+        app: mini-agent
+    spec:
+      containers:
+      - name: mini-agent
+        image: mini-agent:local
+        imagePullPolicy: IfNotPresent   # use the locally loaded image
+        ports:
+        - containerPort: 8000
